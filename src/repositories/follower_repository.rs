@@ -1,22 +1,7 @@
-use serde::{Deserialize, Serialize};
-use uuid::Uuid;
+use crate::models::follower::ToggleFollow;
+use sqlx::PgPool;
 
-
-
-#[derive(Debug, Deserialize)]
-pub struct ToggleFollow {
-    pub follower_id: Uuid,
-    pub following_id: Uuid,
-}
-
-
-#[derive(Debug, Serialize)]
-pub struct FollowResult {
-    pub is_following: bool,
-}
-
-
-pub async  fn toggle_follow(pool: &sqlx::PgPool, input: ToggleFollow) -> Result<bool, sqlx::Error> {
+pub async fn toggle_follow(pool: &sqlx::PgPool, input: ToggleFollow) -> Result<bool, sqlx::Error> {
      sqlx::query_scalar!(
         r#"
         WITH deleted AS (
@@ -38,6 +23,3 @@ pub async  fn toggle_follow(pool: &sqlx::PgPool, input: ToggleFollow) -> Result<
     .fetch_one(pool)
     .await
 }
-
-
-
