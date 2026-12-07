@@ -23,7 +23,7 @@ async fn main() {
 
     let app = routes::routes().with_state(pool);
 
-    let addr = "0.0.0.0:8080";
+    let addr = "127.0.0.0:3000";
 
     println!("Server running at http://{}", addr);
 

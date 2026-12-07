@@ -12,6 +12,6 @@ use crate::handlers::tweet_handler::{
 pub fn tweet_routes()-> Router<PgPool> {
     Router::new()
         .route("/tweets", get(get_all_tweets_handler).post(create_tweet_handler))
-        .route("/tweets/feed/:user_id", get(get_feed_handler))
-        .route("/tweets/:tweet_id", post(delete_tweet_handler))
+        .route("/tweets/feed/{user_id}", get(get_feed_handler))
+        .route("/tweets/{tweet_id}", post(delete_tweet_handler))
 }
